@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { Bell, Headphones, LogOut, MapPin, User, type LucideIcon } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DemoRoleSwitcher } from "@/components/DemoRoleSwitcher";
+import { getPublicAssetPath } from "@/lib/assets";
 import type { LanguageMode, UserRole } from "@/types/molbhaav";
 
 export interface NavItem {
@@ -51,7 +52,7 @@ export function AppShell({
         <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Image
-              src="/logo.webp"
+              src={getPublicAssetPath("/logo.webp")}
               alt="BiharMol"
               width={44}
               height={44}

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { DemoRoleSwitcher } from "@/components/DemoRoleSwitcher";
+import { getPublicAssetPath } from "@/lib/assets";
 import { t, UI_COPY } from "@/lib/i18n";
 import type { DistrictName, LanguageMode, UserRole } from "@/types/molbhaav";
 
@@ -131,7 +132,7 @@ export function SignInScreen({ lang, onLangChange, onSignIn }: SignInScreenProps
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <Image
-              src="/logo.webp"
+              src={getPublicAssetPath("/logo.webp")}
               alt="BiharMol"
               width={44}
               height={44}
@@ -156,7 +157,7 @@ export function SignInScreen({ lang, onLangChange, onSignIn }: SignInScreenProps
           <section className="flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:col-span-5">
             <div className="relative h-52 w-full sm:h-60">
               <Image
-                src="/bihar-hero.svg"
+                src={getPublicAssetPath("/bihar-hero.svg")}
                 alt="Bihar green agricultural fields and heritage stupa"
                 fill
                 className="object-cover"

@@ -17,6 +17,7 @@ import {
   Users,
 } from "lucide-react";
 import { maskPhoneNumber } from "@/lib/dealEngine";
+import { getPublicAssetPath } from "@/lib/assets";
 import type {
   AdminProfile,
   BuyerProfile,
@@ -131,7 +132,7 @@ export function ProfileView(props: ProfileViewProps) {
         <aside className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm lg:col-span-4">
           <div className="relative h-28 w-full bg-emerald-50">
             <Image
-              src="/bihar-hero.svg"
+              src={getPublicAssetPath("/bihar-hero.svg")}
               alt="Profile banner"
               fill
               className="object-cover opacity-55"

@@ -7,6 +7,9 @@ const nextConfig: NextConfig = isGitHubPages
       output: "export",
       basePath: "/BiharMol",
       assetPrefix: "/BiharMol/",
+      env: {
+        NEXT_PUBLIC_BASE_PATH: "/BiharMol",
+      },
       images: {
         unoptimized: true,
       },

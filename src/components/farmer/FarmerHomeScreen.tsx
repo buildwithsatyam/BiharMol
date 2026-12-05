@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowRight, BadgeCheck, TrendingUp, Users } from "lucide-react";
 import { computeDealAgreementMetrics, formatINR } from "@/lib/dealEngine";
+import { getPublicAssetPath } from "@/lib/assets";
 import { t, UI_COPY } from "@/lib/i18n";
 import type { BuyOffer, LanguageMode, SellingGroup } from "@/types/molbhaav";
 
@@ -60,7 +61,7 @@ export function FarmerHomeScreen({
           </div>
           <div className="relative h-48 w-full md:col-span-5 md:h-60">
             <Image
-              src="/bihar-hero.svg"
+              src={getPublicAssetPath("/bihar-hero.svg")}
               alt="Bihar green agricultural fields and heritage stupa"
               fill
               className="object-cover"
