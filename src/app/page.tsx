@@ -21,6 +21,7 @@ import {
   INITIAL_GROUPS,
 } from "@/data/seedData";
 import { computeDealAgreementMetrics } from "@/lib/dealEngine";
+import { detectPhoneNumberInText } from "@/lib/phoneDetector";
 import type {
   AdminProfile,
   AuditLogEntry,
@@ -202,50 +203,64 @@ export default function MolBhaavHome() {
     text: string,
     isVoiceNote = false
   ): Promise<{ blocked: boolean; reason: string }> {
+    let blocked = false;
+    let reason = "";
+
     try {
       const res = await fetch("/api/chat/moderate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text, senderId: farmer.uid }),
       });
-      const json = (await res.json()) as {
-        success: boolean;
-        data?: { blocked: boolean; reason: string };
-      };
-
-      if (json.success && json.data?.blocked) {
-        const reason = json.data.reason;
-        setFarmer((prev) => ({ ...prev, blocked: true, blockReason: reason }));
-        setGroups((prev) =>
-          prev.map((g) =>
-            g.groupId === groupId
-              ? {
-                  ...g,
-                  messages: [
-                    ...g.messages,
-                    {
-                      id: `msg-${Date.now()}`,
-                      groupId,
-                      senderId: farmer.uid,
-                      senderName: farmer.name,
-                      senderVillage: farmer.village,
-                      text: "[Message blocked: Phone number / contact sharing detected]",
-                      flagged: true,
-                      flagReason: reason,
-                      timestamp: new Date().toLocaleTimeString([], {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      }),
-                    },
-                  ],
-                }
-              : g
-          )
-        );
-        return { blocked: true, reason };
+      if (res.ok) {
+        const json = (await res.json()) as {
+          success: boolean;
+          data?: { blocked: boolean; reason: string };
+        };
+        if (json.success && json.data?.blocked) {
+          blocked = true;
+          reason = json.data.reason;
+        }
+      } else {
+        const localCheck = detectPhoneNumberInText(text);
+        blocked = localCheck.detected;
+        reason = localCheck.reason;
       }
     } catch {
-      // Fallback: allow message if moderation service temporarily unreachable
+      const localCheck = detectPhoneNumberInText(text);
+      blocked = localCheck.detected;
+      reason = localCheck.reason;
+    }
+
+    if (blocked) {
+      setFarmer((prev) => ({ ...prev, blocked: true, blockReason: reason }));
+      setGroups((prev) =>
+        prev.map((g) =>
+          g.groupId === groupId
+            ? {
+                ...g,
+                messages: [
+                  ...g.messages,
+                  {
+                    id: `msg-${Date.now()}`,
+                    groupId,
+                    senderId: farmer.uid,
+                    senderName: farmer.name,
+                    senderVillage: farmer.village,
+                    text: "[Message blocked: Phone number / contact sharing detected]",
+                    flagged: true,
+                    flagReason: reason,
+                    timestamp: new Date().toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    }),
+                  },
+                ],
+              }
+            : g
+        )
+      );
+      return { blocked: true, reason };
     }
 
     setGroups((prev) =>
