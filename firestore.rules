@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Open access for a dedicated demo project with synthetic records only.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

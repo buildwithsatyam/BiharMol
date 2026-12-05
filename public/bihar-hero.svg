@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-label="Bihar green agricultural fields and heritage stupa">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0FDF4" />
+      <stop offset="55%" stop-color="#DCFCE7" />
+      <stop offset="100%" stop-color="#FEF3C7" />
+    </linearGradient>
+    <linearGradient id="field1" x1="0" y1="210" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80" />
+      <stop offset="100%" stop-color="#15803D" />
+    </linearGradient>
+    <linearGradient id="field2" x1="0" y1="260" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="100%" stop-color="#14532D" />
+    </linearGradient>
+    <linearGradient id="stupa" x1="420" y1="70" x2="540" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D97706" />
+      <stop offset="100%" stop-color="#9A3412" />
+    </linearGradient>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="360" fill="url(#sky)" />
+
+  <!-- Warm sun -->
+  <circle cx="520" cy="72" r="34" fill="#FDE68A" opacity="0.85" />
+
+  <!-- Distant hills / foliage -->
+  <path d="M0 225 Q180 185 360 210 T640 195 L640 360 L0 360 Z" fill="#BBF7D0" />
+
+  <!-- Kesariya / Bihar Terraced Brick Stupa -->
+  <rect x="360" y="198" width="210" height="26" rx="4" fill="#B45309" />
+  <rect x="382" y="174" width="166" height="26" rx="4" fill="#C2410C" />
+  <rect x="404" y="152" width="122" height="24" rx="4" fill="#B45309" />
+  <path d="M416 152 C416 98 514 98 514 152 Z" fill="url(#stupa)" />
+  <rect x="458" y="84" width="14" height="14" rx="2" fill="#9A3412" />
+
+  <!-- Trees around stupa -->
+  <circle cx="330" cy="196" r="24" fill="#166534" />
+  <circle cx="352" cy="204" r="18" fill="#15803D" />
+  <circle cx="585" cy="194" r="26" fill="#166534" />
+  <circle cx="612" cy="204" r="20" fill="#15803D" />
+  <circle cx="210" cy="206" r="22" fill="#22C55E" opacity="0.8" />
+
+  <!-- Lush green crop fields -->
+  <path d="M0 230 Q220 205 420 225 T640 218 L640 360 L0 360 Z" fill="url(#field1)" />
+  <path d="M0 278 Q240 245 470 272 T640 260 L640 360 L0 360 Z" fill="url(#field2)" />
+
+  <!-- Crop rows -->
+  <path d="M40 360 L230 236 M140 360 L300 238 M260 360 L380 240 M390 360 L465 242 M520 360 L555 244" stroke="#86EFAC" stroke-width="2" opacity="0.55" />
+
+  <!-- Soft left fade for clean blending -->
+  <rect width="180" height="360" fill="url(#leftFade)" />
+</svg>
