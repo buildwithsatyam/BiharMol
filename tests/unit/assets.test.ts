@@ -7,12 +7,12 @@ describe("getPublicAssetPath", () => {
   });
 
   it("returns a root-relative asset path in local deployments", () => {
-    expect(getPublicAssetPath("/logo.webp")).toBe("/logo.webp");
+    expect(getPublicAssetPath("/biharmol-logo.webp")).toBe("/biharmol-logo.webp");
   });
 
   it("adds the configured base path in hosted deployments", () => {
     process.env.NEXT_PUBLIC_BASE_PATH = "/BiharMol";
 
-    expect(getPublicAssetPath("logo.webp")).toBe("/BiharMol/logo.webp");
+    expect(getPublicAssetPath("biharmol-logo.webp")).toBe("/BiharMol/biharmol-logo.webp");
   });
 });

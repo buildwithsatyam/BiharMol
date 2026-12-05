@@ -132,7 +132,7 @@ export function SignInScreen({ lang, onLangChange, onSignIn }: SignInScreenProps
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-2.5">
             <Image
-              src={getPublicAssetPath("/logo.webp")}
+              src={getPublicAssetPath("/biharmol-logo.webp")}
               alt="BiharMol"
               width={44}
               height={44}

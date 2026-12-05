@@ -52,7 +52,7 @@ export function AppShell({
         <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <Image
-              src={getPublicAssetPath("/logo.webp")}
+              src={getPublicAssetPath("/biharmol-logo.webp")}
               alt="BiharMol"
               width={44}
               height={44}
